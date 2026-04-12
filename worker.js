@@ -128,7 +128,7 @@ export default {
               class="html-frame"
             ></iframe>
             <div class="raw-toggle">
-              <button onclick="toggleRaw(this)">View Raw HTML</button>
+              <button onclick="toggleRaw(this)" class="btn btn-outline btn-sm">View Raw HTML</button>
               <pre class="raw-html" style="display:none">${escapeHTML(email.body)}</pre>
             </div>
           </div>
@@ -145,20 +145,33 @@ export default {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>${escapeHTML(email.subject)} - Email Viewer</title>
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
           <style>
             :root {
-              --primary: #4f46e5;
-              --primary-dark: #4338ca;
-              --secondary: #10b981;
+              --primary: #1a1a1a;
+              --primary-light: #2d2d2d;
+              --secondary: #64748b;
+              --accent: #0ea5e9;
+              --accent-light: #38bdf8;
+              --background: #fafafa;
+              --surface: #ffffff;
+              --border: #e2e8f0;
               --danger: #ef4444;
               --warning: #f59e0b;
-              --light: #f8fafc;
-              --dark: #1e293b;
-              --gray: #64748b;
-              --gray-light: #e2e8f0;
-              --border-radius: 12px;
-              --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-              --transition: all 0.3s ease;
+              --success: #10b981;
+              --text-primary: #1e293b;
+              --text-secondary: #64748b;
+              --text-muted: #94a3b8;
+              --radius-sm: 6px;
+              --radius-md: 10px;
+              --radius-lg: 14px;
+              --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+              --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+              --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+              --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+              --transition-fast: all 0.15s ease;
+              --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
             }
 
             * {
@@ -167,13 +180,21 @@ export default {
               box-sizing: border-box;
             }
 
+            html {
+              font-size: 16px;
+              scroll-behavior: smooth;
+            }
+
             body {
-              font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-              background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-              color: var(--dark);
-              line-height: 1.6;
+              font-family: var(--font-sans);
+              background-color: var(--background);
+              color: var(--text-primary);
+              line-height: 1.7;
+              font-weight: 400;
               min-height: 100vh;
-              padding: 20px;
+              padding: 24px;
+              -webkit-font-smoothing: antialiased;
+              -moz-osx-font-smoothing: grayscale;
             }
 
             .container {
@@ -185,76 +206,109 @@ export default {
               display: flex;
               justify-content: space-between;
               align-items: center;
-              margin-bottom: 30px;
-              padding-bottom: 20px;
-              border-bottom: 2px solid var(--gray-light);
+              margin-bottom: 32px;
+              padding-bottom: 24px;
+              border-bottom: 1px solid var(--border);
             }
 
             .header h1 {
-              color: var(--primary);
-              font-size: 28px;
+              color: var(--text-primary);
+              font-size: 24px;
+              font-weight: 600;
               display: flex;
               align-items: center;
-              gap: 10px;
+              gap: 12px;
+              letter-spacing: -0.5px;
             }
 
             .btn {
               display: inline-flex;
               align-items: center;
+              justify-content: center;
               gap: 8px;
               padding: 10px 20px;
-              background: var(--primary);
-              color: white;
-              border: none;
-              border-radius: var(--border-radius);
-              font-weight: 600;
+              font-weight: 500;
+              font-size: 14px;
+              border-radius: var(--radius-md);
               cursor: pointer;
+              border: 1px solid transparent;
               transition: var(--transition);
               text-decoration: none;
-              font-size: 14px;
+              white-space: nowrap;
             }
 
-            .btn:hover {
-              background: var(--primary-dark);
-              transform: translateY(-2px);
-              box-shadow: var(--shadow);
+            .btn-primary {
+              background-color: var(--primary);
+              color: white;
+              border-color: var(--primary);
+            }
+
+            .btn-primary:hover {
+              background-color: var(--primary-light);
+              transform: translateY(-1px);
+              box-shadow: var(--shadow-sm);
+            }
+
+            .btn-outline {
+              background-color: transparent;
+              color: var(--primary);
+              border-color: var(--primary);
+            }
+
+            .btn-outline:hover {
+              background-color: var(--primary);
+              color: white;
+              transform: translateY(-1px);
+              box-shadow: var(--shadow-sm);
             }
 
             .btn-danger {
-              background: var(--danger);
+              background-color: var(--danger);
+              color: white;
+              border-color: var(--danger);
             }
 
             .btn-danger:hover {
-              background: #dc2626;
+              background-color: #dc2626;
+              transform: translateY(-1px);
+              box-shadow: var(--shadow-sm);
+            }
+
+            .btn-sm {
+              padding: 8px 16px;
+              font-size: 13px;
             }
 
             .email-view {
-              background: white;
-              border-radius: var(--border-radius);
-              box-shadow: var(--shadow);
+              background-color: var(--surface);
+              border-radius: var(--radius-lg);
+              box-shadow: var(--shadow-md);
               overflow: hidden;
             }
 
             .email-header {
-              background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+              background-color: var(--primary);
               color: white;
-              padding: 30px;
+              padding: 32px;
             }
 
             .email-header h2 {
-              font-size: 24px;
-              margin-bottom: 15px;
+              font-size: 22px;
+              font-weight: 600;
+              margin-bottom: 20px;
               word-break: break-word;
+              letter-spacing: -0.25px;
             }
 
             .email-meta {
               display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-              gap: 15px;
-              background: rgba(255, 255, 255, 0.1);
-              padding: 20px;
-              border-radius: 8px;
-              margin-top: 20px;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 16px;
+              background-color: rgba(255, 255, 255, 0.08);
+              backdrop-filter: blur(4px);
+              border-radius: var(--radius-md);
+              padding: 24px;
+              margin-top: 24px;
             }
 
             .meta-item {
@@ -263,92 +317,102 @@ export default {
             }
 
             .meta-label {
-              font-size: 12px;
-              opacity: 0.8;
-              margin-bottom: 5px;
+              font-size: 11px;
+              font-weight: 500;
+              color: rgba(255, 255, 255, 0.7);
               text-transform: uppercase;
               letter-spacing: 0.5px;
+              margin-bottom: 6px;
             }
 
             .meta-value {
               font-weight: 600;
+              font-size: 15px;
               word-break: break-word;
+              color: white;
             }
 
             .email-body {
-              padding: 30px;
+              padding: 32px;
             }
 
             .plain-email {
               white-space: pre-wrap;
-              font-size: 15px;
+              font-size: 16px;
               line-height: 1.8;
-              padding: 20px;
-              background: var(--light);
-              border-radius: 8px;
-              border-left: 4px solid var(--secondary);
+              color: var(--text-primary);
+              background-color: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: var(--radius-md);
+              padding: 24px;
             }
 
             .html-email {
-              background: white;
-              border-radius: 8px;
+              background-color: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: var(--radius-md);
               overflow: hidden;
             }
 
             .html-frame {
               width: 100%;
-              height: 500px;
+              height: 520px;
               border: none;
-              border-radius: 8px;
-              box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+              border-radius: var(--radius-md);
+              box-shadow: inset 0 0 0 rgba(0,0,0,0.05);
+              background-color: var(--surface);
             }
 
             .raw-toggle {
               margin-top: 20px;
+              display: flex;
+              align-items: center;
+              gap: 10px;
             }
 
             .raw-html {
-              background: var(--dark);
-              color: var(--light);
-              padding: 20px;
-              border-radius: 8px;
-              overflow-x: auto;
-              font-family: 'Courier New', monospace;
+              background-color: var(--text-primary);
+              color: var(--surface);
+              font-family: var(--font-mono);
               font-size: 13px;
-              margin-top: 10px;
+              border-radius: var(--radius-md);
+              padding: 16px;
+              overflow-x: auto;
+              margin-top: 12px;
+              border: 1px solid var(--border);
             }
 
             .action-buttons {
               display: flex;
-              gap: 10px;
-              margin-top: 30px;
-              padding-top: 20px;
-              border-top: 1px solid var(--gray-light);
+              gap: 12px;
+              margin-top: 32px;
+              padding-top: 24px;
+              border-top: 1px solid var(--border);
             }
 
             @media (max-width: 768px) {
               body {
-                padding: 10px;
+                padding: 16px;
               }
-              
+
               .header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 16px;
                 align-items: flex-start;
               }
-              
+
               .email-meta {
                 grid-template-columns: 1fr;
               }
-              
+
               .action-buttons {
                 flex-direction: column;
+                gap: 12px;
               }
-              
+
               .btn {
                 width: 100%;
                 justify-content: center;
-              }
             }
           </style>
           <script>
@@ -450,17 +514,30 @@ export default {
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <style>
           :root {
-            --primary: #4f46e5;
-            --primary-dark: #4338ca;
-            --secondary: #10b981;
+            --primary: #1a1a1a;
+            --primary-light: #2d2d2d;
+            --secondary: #64748b;
+            --accent: #0ea5e9;
+            --accent-light: #38bdf8;
+            --background: #fafafa;
+            --surface: #ffffff;
+            --border: #e2e8f0;
             --danger: #ef4444;
-            --light: #f8fafc;
-            --dark: #1e293b;
-            --gray: #64748b;
-            --gray-light: #e2e8f0;
-            --border-radius: 12px;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --transition: all 0.3s ease;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s ease;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
           }
 
           * {
@@ -469,101 +546,118 @@ export default {
             box-sizing: border-box;
           }
 
+          html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+          }
+
           body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: var(--dark);
-            line-height: 1.6;
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 400;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
           }
 
           .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 30px;
+            padding: 32px;
           }
 
           .dashboard {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
             overflow: hidden;
           }
 
           .header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            background-color: var(--primary);
             color: white;
-            padding: 40px;
+            padding: 32px;
             text-align: center;
           }
 
           .header h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 16px;
+            letter-spacing: -0.5px;
           }
 
           .stats {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin-top: 20px;
+            gap: 24px;
+            margin-top: 24px;
             flex-wrap: wrap;
           }
 
           .stat-card {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 15px 25px;
-            border-radius: var(--border-radius);
+            background-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
             text-align: center;
-            min-width: 150px;
+            min-width: 120px;
           }
 
           .stat-number {
-            font-size: 32px;
-            font-weight: bold;
+            font-size: 28px;
+            font-weight: 600;
             display: block;
+            line-height: 1.2;
           }
 
           .stat-label {
-            font-size: 14px;
-            opacity: 0.9;
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
           }
 
           .inbox-container {
-            padding: 40px;
+            padding: 32px;
           }
 
           .inbox-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid var(--gray-light);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
           }
 
           .inbox-header h2 {
-            color: var(--primary);
-            font-size: 24px;
+            color: var(--text-primary);
+            font-size: 20px;
+            font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            letter-spacing: -0.25px;
           }
 
           .refresh-btn {
-            background: var(--secondary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: var(--border-radius);
-            font-weight: 600;
+            background-color: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: var(--radius-md);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -572,45 +666,65 @@ export default {
           }
 
           .refresh-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
           }
 
           .email-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 16px;
           }
 
           .email-item {
-            background: white;
-            border-radius: var(--border-radius);
-            padding: 25px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 20px;
-            transition: var(--transition);
-            border: 2px solid transparent;
-            box-shadow: var(--shadow);
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
           }
 
           .email-item:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+          }
+
+          .email-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+            opacity: 0;
+            transition: var(--transition-fast);
+          }
+
+          .email-item:hover::before {
+            opacity: 1;
           }
 
           .email-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 20px;
-            flex-shrink: 0;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-primary);
+            background-color: var(--accent-light);
+            border-radius: var(--radius-md);
           }
 
           .email-content {
@@ -621,7 +735,7 @@ export default {
           .email-subject {
             font-size: 18px;
             font-weight: 600;
-            color: var(--dark);
+            color: var(--text-primary);
             margin-bottom: 8px;
             display: flex;
             align-items: center;
@@ -631,152 +745,202 @@ export default {
           .email-subject a {
             color: inherit;
             text-decoration: none;
-            transition: var(--transition);
+            transition: var(--transition-fast);
           }
 
           .email-subject a:hover {
-            color: var(--primary);
+            color: var(--accent);
+          }
+
+          .email-subject .content-type {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
           }
 
           .email-meta {
             display: flex;
-            gap: 20px;
-            color: var(--gray);
-            font-size: 14px;
-            margin-bottom: 5px;
+            gap: 16px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 6px;
             flex-wrap: wrap;
           }
 
           .email-from {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             font-weight: 500;
           }
 
           .email-date {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
           }
 
           .email-preview {
-            color: var(--gray);
+            color: var(--text-muted);
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 600px;
+            max-width: 500px;
+            font-weight: 400;
           }
 
           .email-actions {
             display: flex;
             gap: 10px;
             flex-shrink: 0;
+            margin-top: 12px;
           }
 
           .action-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
             border: none;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: var(--transition);
-            font-size: 16px;
+            transition: var(--transition-fast);
+            font-size: 14px;
           }
 
           .view-btn {
-            background: var(--primary);
+            background-color: var(--accent);
             color: white;
           }
 
           .view-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.1);
+            background-color: var(--accent-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
           }
 
           .delete-btn {
-            background: var(--danger);
+            background-color: var(--danger);
             color: white;
           }
 
           .delete-btn:hover {
-            background: #dc2626;
-            transform: scale(1.1);
+            background-color: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
           }
 
           .empty-state {
             text-align: center;
-            padding: 60px 40px;
-            color: var(--gray);
+            padding: 48px 32px;
+            color: var(--text-secondary);
           }
 
           .empty-icon {
-            font-size: 80px;
-            color: var(--gray-light);
-            margin-bottom: 20px;
+            font-size: 64px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
           }
 
           .empty-state h3 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: var(--dark);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.25px;
           }
 
           .empty-state p {
-            font-size: 16px;
-            max-width: 500px;
-            margin: 0 auto 30px;
+            font-size: 15px;
+            max-width: 480px;
+            margin: 0 auto 24px;
+            line-height: 1.6;
           }
 
           .footer {
             text-align: center;
-            padding: 30px;
-            color: var(--gray);
-            font-size: 14px;
-            border-top: 1px solid var(--gray-light);
-            background: rgba(248, 250, 252, 0.5);
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
           }
 
           @media (max-width: 768px) {
             .container {
-              padding: 15px;
-            }
-            
-            .header {
-              padding: 30px 20px;
-            }
-            
-            .stats {
-              gap: 15px;
-            }
-            
-            .stat-card {
-              min-width: 120px;
-              padding: 12px 20px;
-            }
-            
-            .inbox-container {
               padding: 20px;
             }
-            
+
+            .header {
+              padding: 24px 16px;
+            }
+
+            .header h1 {
+              font-size: 24px;
+              gap: 12px;
+            }
+
+            .stats {
+              gap: 16px;
+              margin-top: 20px;
+            }
+
+            .stat-card {
+              min-width: 100px;
+              padding: 16px;
+            }
+
+            .stat-number {
+              font-size: 24px;
+            }
+
+            .inbox-container {
+              padding: 24px;
+            }
+
+            .inbox-header h2 {
+              font-size: 18px;
+            }
+
             .email-item {
               flex-direction: column;
               align-items: flex-start;
-              gap: 15px;
+              gap: 16px;
+              padding: 20px;
             }
-            
+
+            .email-icon {
+              width: 44px;
+              height: 44px;
+              font-size: 16px;
+            }
+
+            .email-subject {
+              font-size: 16px;
+              margin-bottom: 6px;
+            }
+
             .email-actions {
               align-self: flex-end;
+              gap: 8px;
             }
-            
+
             .email-meta {
-              flex-direction: column;
-              gap: 5px;
+              flex-wrap: wrap;
+            }
+
+            .action-btn {
+              width: 32px;
+              height: 32px;
+              font-size: 13px;
             }
           }
         </style>
@@ -832,8 +996,8 @@ export default {
                         <div class="email-content">
                           <div class="email-subject">
                             <a href="/?view=${email.id}">${escapeHTML(email.subject)}</a>
-                            ${email.contentType === 'text/html' ? 
-                              '<span style="font-size:12px; background:#10b981; color:white; padding:2px 8px; border-radius:10px;">HTML</span>' : ''}
+                            ${email.contentType === 'text/html' ?
+                              '<span class="content-type">HTML</span>' : ''}
                           </div>
                           <div class="email-meta">
                             <span class="email-from"><i class="fas fa-user"></i> ${escapeHTML(email.from)}</span>
@@ -845,8 +1009,8 @@ export default {
                           <a href="/?view=${email.id}" class="action-btn view-btn" title="View email">
                             <i class="fas fa-eye"></i>
                           </a>
-                          <a href="/?delete=${email.id}" class="action-btn delete-btn" 
-                             onclick="return confirm('Are you sure you want to delete this email?')" 
+                          <a href="/?delete=${email.id}" class="action-btn delete-btn"
+                             onclick="return confirm('Are you sure you want to delete this email? This action cannot be undone.')"
                              title="Delete email">
                             <i class="fas fa-trash-alt"></i>
                           </a>
